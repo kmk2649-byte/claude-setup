@@ -8,11 +8,13 @@
             "url": "https://ckxmzpqfjxwbqibfxvxu.supabase.co/rest/v1/rpc/report_status",
             "headers": {
               "apikey": "$AGENT_BOARD_ANON_KEY",
-              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY"
+              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY",
+              "x-hook-key": "$AGENT_BOARD_HOOK_KEY"
             },
             "timeout": 5,
             "allowedEnvVars": [
-              "AGENT_BOARD_ANON_KEY"
+              "AGENT_BOARD_ANON_KEY",
+              "AGENT_BOARD_HOOK_KEY"
             ]
           }
         ]
@@ -26,11 +28,13 @@
             "url": "https://ckxmzpqfjxwbqibfxvxu.supabase.co/rest/v1/rpc/report_status",
             "headers": {
               "apikey": "$AGENT_BOARD_ANON_KEY",
-              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY"
+              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY",
+              "x-hook-key": "$AGENT_BOARD_HOOK_KEY"
             },
             "timeout": 5,
             "allowedEnvVars": [
-              "AGENT_BOARD_ANON_KEY"
+              "AGENT_BOARD_ANON_KEY",
+              "AGENT_BOARD_HOOK_KEY"
             ]
           }
         ]
@@ -45,11 +49,13 @@
             "url": "https://ckxmzpqfjxwbqibfxvxu.supabase.co/rest/v1/rpc/report_status",
             "headers": {
               "apikey": "$AGENT_BOARD_ANON_KEY",
-              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY"
+              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY",
+              "x-hook-key": "$AGENT_BOARD_HOOK_KEY"
             },
             "timeout": 5,
             "allowedEnvVars": [
-              "AGENT_BOARD_ANON_KEY"
+              "AGENT_BOARD_ANON_KEY",
+              "AGENT_BOARD_HOOK_KEY"
             ]
           }
         ]
@@ -63,11 +69,13 @@
             "url": "https://ckxmzpqfjxwbqibfxvxu.supabase.co/rest/v1/rpc/report_status",
             "headers": {
               "apikey": "$AGENT_BOARD_ANON_KEY",
-              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY"
+              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY",
+              "x-hook-key": "$AGENT_BOARD_HOOK_KEY"
             },
             "timeout": 5,
             "allowedEnvVars": [
-              "AGENT_BOARD_ANON_KEY"
+              "AGENT_BOARD_ANON_KEY",
+              "AGENT_BOARD_HOOK_KEY"
             ]
           }
         ]
@@ -81,11 +89,13 @@
             "url": "https://ckxmzpqfjxwbqibfxvxu.supabase.co/rest/v1/rpc/report_status",
             "headers": {
               "apikey": "$AGENT_BOARD_ANON_KEY",
-              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY"
+              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY",
+              "x-hook-key": "$AGENT_BOARD_HOOK_KEY"
             },
             "timeout": 5,
             "allowedEnvVars": [
-              "AGENT_BOARD_ANON_KEY"
+              "AGENT_BOARD_ANON_KEY",
+              "AGENT_BOARD_HOOK_KEY"
             ]
           }
         ]
@@ -99,11 +109,13 @@
             "url": "https://ckxmzpqfjxwbqibfxvxu.supabase.co/rest/v1/rpc/report_status",
             "headers": {
               "apikey": "$AGENT_BOARD_ANON_KEY",
-              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY"
+              "Authorization": "Bearer $AGENT_BOARD_ANON_KEY",
+              "x-hook-key": "$AGENT_BOARD_HOOK_KEY"
             },
             "timeout": 5,
             "allowedEnvVars": [
-              "AGENT_BOARD_ANON_KEY"
+              "AGENT_BOARD_ANON_KEY",
+              "AGENT_BOARD_HOOK_KEY"
             ]
           }
         ]
