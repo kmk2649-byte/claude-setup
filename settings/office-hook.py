@@ -88,7 +88,9 @@ def main():
         return
     p = json.load(sys.stdin)
     req = urllib.request.Request(URL, json.dumps({'p': slim(p)}).encode(), {
-        'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+        'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json',
+        # 훅 전용 쓰기 키: 대시보드 DB에 해시가 들어가면 이 헤더 없는 보고는 거절된다
+        'x-hook-key': os.environ.get('AGENT_BOARD_HOOK_KEY', '')})
     urllib.request.urlopen(req, timeout=5).read()
 
 
