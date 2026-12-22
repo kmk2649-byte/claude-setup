@@ -45,9 +45,13 @@ claude plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill 2>/dev/null |
 claude plugin install ui-ux-pro-max@ui-ux-pro-max-skill --scope user 2>/dev/null || true
 claude plugin marketplace add anthropics/knowledge-work-plugins 2>/dev/null || true
 claude plugin install legal@knowledge-work-plugins --scope user 2>/dev/null || true
-claude plugin install finance@knowledge-work-plugins --scope user 2>/dev/null || true
-# marketing·sales는 전역에서 끔(매 턴 기술 목록·인증 안 된 연결 서버가 붙어 토큰 낭비). 쓰는 프로젝트에서만 그 프로젝트 .claude/settings.json enabledPlugins로 켠다
-for p in marketing sales; do claude plugin disable $p@knowledge-work-plugins --scope user 2>/dev/null || true; done
+# 한국 회계·세무 실무 스킬. 이 레포의 install.sh는 쓰지 않는다(같은 이름 스킬 폴더를 덮어쓰고 별도 법령 서버까지 설치)
+claude plugin marketplace add hany202507/finance-ai-skills 2>/dev/null || true
+for p in accounting tax; do claude plugin install $p@finance-ai-skills --scope user 2>/dev/null || true; done
+# finance는 미국 기준이라 끔(accounting·tax로 대신). marketing·sales는 전역에서 끔(매 턴 기술 목록·인증 안 된 연결 서버가 붙어 토큰 낭비). 쓰는 프로젝트에서만 그 프로젝트 .claude/settings.json enabledPlugins로 켠다
+for p in marketing sales finance; do claude plugin disable $p@knowledge-work-plugins --scope user 2>/dev/null || true; done
+# claude.ai 계정에서 동기화되는 finance도 끈다
+claude plugin disable finance@synced --scope user >/dev/null 2>&1 || true
 # Codex는 뺐다. 예전에 설치한 PC에서도 지운다(리뷰 때 Codex 로그인을 자꾸 요구해서)
 claude plugin uninstall codex@openai-codex --scope user 2>/dev/null || true
 # effortless는 하위 에이전트 frontmatter effort를 덮어써 모델 사다리와 충돌해서 뺐다. 예전 설치분도 지운다
@@ -75,5 +79,5 @@ claude mcp add --transport http --scope user uplika https://api.uplika.com/mcp >
 # 한국 세법(택스닥터)·회계기준(회계위키) 조회. 로그인 필요 없음
 claude mcp add --transport http --scope user taxdoctor https://mcp.taxdoctorai.com/mcp >/dev/null 2>&1 || true
 claude mcp add --transport http --scope user accountingwiki https://accountingwiki.co.kr/api/mcp >/dev/null 2>&1 || true
-echo "완료: 전역 규칙(~/.claude/CLAUDE.md), 한국 기준 법무·재무 플레이북, 스킬 $(ls "$DIR"/skills | wc -l)개, 에이전트 $(ls "$DIR"/agents | wc -l)개, ponytail·superpowers·claude-code-setup·ui-ux-pro-max·legal·finance 플러그인, uplika·taxdoctor·accountingwiki MCP, agent-browser CLI"
+echo "완료: 전역 규칙(~/.claude/CLAUDE.md), 한국 기준 법무·재무 플레이북, 스킬 $(ls "$DIR"/skills | wc -l)개, 에이전트 $(ls "$DIR"/agents | wc -l)개, ponytail·superpowers·claude-code-setup·ui-ux-pro-max·legal·accounting·tax 플러그인, uplika·taxdoctor·accountingwiki MCP, agent-browser CLI"
 git -C "$DIR" rev-parse HEAD > ~/.claude/.claude-setup-rev 2>/dev/null || true

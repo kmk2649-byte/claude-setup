@@ -13,7 +13,7 @@
 | marketing | 8 | anthropics/knowledge-work-plugins | `install.sh` |
 | sales | 36 | 〃 | `install.sh` |
 | legal | 9 | 〃 | `install.sh` |
-| finance | 8 | 〃 | claude.ai 계정에서 자동 동기화 |
+| accounting · tax | 9 · 10 | hany202507/finance-ai-skills | `install.sh` |
 
 **부르는 법:** `플러그인:스킬` (예: `sales:call-prep`). 자연어로 요청해도 맞는 스킬이 불린다.
 
@@ -21,7 +21,7 @@
 - **바로 쓰이는 것:** claude.ai 커넥터(Gmail·캘린더·Drive·Notion·Slack·Linear)
 - **안 되는 것:** 플러그인이 함께 등록하는 HubSpot·Salesforce·DocuSign 등은 로그인이 안 돼 있어 쓸 수 없다. 대신 **파일을 올리거나 내용을 붙여 넣으면** 대부분 동작한다.
 
-**한국 기준이 기본:** 플러그인 원문은 미국 기준(법무는 미국 주법, 재무는 US GAAP·SOX·달러)이지만, 이 설정은 법무·재무를 **한국 기준으로 바꿔 쓴다.** 전역 규칙과 `install.sh`가 설치하는 한국 기준 플레이북(`~/.claude/legal.local.md`, `~/.claude/finance.local.md`) 덕분이다. 자세한 건 [6장](#6-한국-기준으로-쓰기).
+**한국 기준이 기본:** 플러그인 원문은 미국 기준(법무는 미국 주법)이지만, 이 설정은 법무·재무를 **한국 기준으로 바꿔 쓴다.** 전역 규칙과 `install.sh`가 설치하는 한국 기준 플레이북(`~/.claude/legal.local.md`, `~/.claude/finance.local.md`) 덕분이다. 자세한 건 [6장](#6-한국-기준으로-쓰기).
 
 ---
 
@@ -134,26 +134,19 @@ sales:setup
 
 ---
 
-## 5. 재무 (finance)
-
-### 처음 만들 때
-
-| 만들 것 | 프롬프트 |
-|---|---|
-| 분개 | `finance:journal-entry {선급비용 상각} {2026년 9월} [근거 자료]` |
-| 재무제표 | `finance:financial-statements {월간} {2026년 9월} [시산표 파일]. 전월·예산 대비 포함` |
-| 결산 일정 | `finance:close-management {9월 결산} 일자별 작업 순서와 담당` |
-
-### 이미 있는 숫자 검증·개선
+## 5. 회계·세무 (accounting · tax)
 
 | 할 일 | 프롬프트 |
 |---|---|
-| 대사 | `finance:reconciliation {보통예금} {9월} [은행 거래내역, 원장 파일]` |
-| 차이 분석 | `finance:variance-analysis {판관비} {9월} vs {예산}. 원인별로 나누고 설명 문장까지` |
-| 통제 테스트 | `finance:sox-testing {매출 인식} {3분기}` — 표본 선정과 워크페이퍼 |
-| 감사 대응 | `finance:audit-support {통제 미비 분류 기준}` |
+| 월 결산 | `accounting:결산자동화 {2026년 9월} [통장·카드·세금계산서·급여대장]` |
+| 현금흐름표 | `accounting:현금흐름표 [전기 재무상태표, 당기 분개장 또는 계정별원장]` |
+| 리스 | `accounting:리스회계 [임대차계약서]` |
+| 부가세 신고 전 빠른 확인 | `tax:부가세신고서-빠른검토 [분개장 엑셀, 신고서 PDF]` |
+| 부가세 정밀 검토 | `tax:부가세신고서검토 [장부, 신고서 초안, 홈택스 목록]` |
+| 원천세 검산 | `tax:급여대장 및 원천세신고 [급여대장 엑셀]` — 만든 집계를 ERP 신고서와 대조 |
+| 차이 분석·대사 | 스킬 없이 요청: `{판관비} {9월}을 {예산}과 비교해 원인별로 나눠 줘 [엑셀]` |
 
-데이터는 엑셀·CSV를 올리거나 붙여 넣는다(ERP·BI 연결 없음).
+데이터는 엑셀·CSV·PDF를 올린다(ERP 직접 연결 없음). 아마란스10은 공식 지원 목록에 없으니 내보낸 엑셀의 열 이름을 먼저 맞춰 본다. 신고 제출은 사람이 한다. 주민등록번호 등 필요 없는 개인정보는 지우고 올린다.
 
 ---
 
@@ -170,11 +163,11 @@ sales:setup
 
 **재무는 연결된 한국 자료 도구와 같이 쓴다:**
 ```
-finance:financial-statements로 [시산표 파일]을 재무제표로 만들어 줘.
+[시산표 파일]을 재무제표로 만들어 줘.
 계정 분류와 표시는 MyKIFRS로 K-IFRS 기준서 문단을 확인해서 맞추고, 근거 문단을 같이 적어.
 ```
 ```
-finance:variance-analysis로 우리 {매출총이익률} 변화를 분석하고,
+우리 {매출총이익률} 변화를 분석하고,
 MyDART에서 {동종사 2곳}의 최근 공시 수치와 비교해 줘. 출처와 기준일을 같이 적어.
 ```
 MyKIFRS(K-IFRS 기준서·질의회신), MyDART(공시·감사보고서), MyFSS(금감원 자료)는 claude.ai 커넥터로 이미 연결돼 있다. taxdoctor(세법)와 accountingwiki(회계기준 검색·감리지적사례)는 `install.sh`가 설치한다.
