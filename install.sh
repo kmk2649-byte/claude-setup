@@ -72,5 +72,8 @@ if command -v apt-get >/dev/null && [ "$(id -u)" = 0 ]; then
 fi
 # Uplika(네이버 블로그·SNS 발행·키워드·노출). 이미 있으면 그대로 둔다. 로그인은 claude 실행 → /mcp → uplika 에서 한 번
 claude mcp add --transport http --scope user uplika https://api.uplika.com/mcp >/dev/null 2>&1 || true
-echo "완료: 전역 규칙(~/.claude/CLAUDE.md), 한국 기준 법무·재무 플레이북, 스킬 $(ls "$DIR"/skills | wc -l)개, 에이전트 $(ls "$DIR"/agents | wc -l)개, ponytail·superpowers·claude-code-setup·ui-ux-pro-max·legal·finance 플러그인, uplika MCP, agent-browser CLI"
+# 한국 세법(택스닥터)·회계기준(회계위키) 조회. 로그인 필요 없음
+claude mcp add --transport http --scope user taxdoctor https://mcp.taxdoctorai.com/mcp >/dev/null 2>&1 || true
+claude mcp add --transport http --scope user accountingwiki https://accountingwiki.co.kr/api/mcp >/dev/null 2>&1 || true
+echo "완료: 전역 규칙(~/.claude/CLAUDE.md), 한국 기준 법무·재무 플레이북, 스킬 $(ls "$DIR"/skills | wc -l)개, 에이전트 $(ls "$DIR"/agents | wc -l)개, ponytail·superpowers·claude-code-setup·ui-ux-pro-max·legal·finance 플러그인, uplika·taxdoctor·accountingwiki MCP, agent-browser CLI"
 git -C "$DIR" rev-parse HEAD > ~/.claude/.claude-setup-rev 2>/dev/null || true
