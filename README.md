@@ -77,6 +77,8 @@ Claude Code 개인 설정 모음. 스킬·에이전트·플러그인·MCP를 `in
 | MCP | 설명 |
 |---|---|
 | uplika | Uplika(`https://api.uplika.com/mcp`): 네이버 블로그·인스타 등 글 발행, 임시저장, 키워드 조사·리포트, 노출 점검, 성과. 터미널 Claude Code(먼더 디플린 직원 포함)에서 쓰려고 넣음. 설치 후 `claude` 실행 → `/mcp` → uplika → Authenticate로 한 번 로그인해야 한다. 로그인한 계정 권한 그대로라 **발행까지 가능**하니, 에이전트에게 발행 전 확인을 받으라고 정해 둘 것. Claude 앱·클라우드 세션은 claude.ai 커넥터로 따로 연결돼 있다 |
+| taxdoctor | 택스닥터(`https://mcp.taxdoctorai.com/mcp`, 주식회사 커널스페이스): 한국 세법 조문(과거 시점 포함)·판례·예규·심판례·조세조약 조회, 인용 번호 확인. 로그인 없음. 조문 검색어가 외부 AI(TypeSafe AI)로도 가므로 회사명·거래처·실제 금액은 넣지 않는다 |
+| accountingwiki | 회계위키(`https://accountingwiki.co.kr/api/mcp`, 민간): K-IFRS·일반기업회계기준·감사기준·내부회계 문단, 질의회신, 감리지적사례를 문장으로 검색, 인용 대조. 로그인 없음. 찾기는 회계위키, 원문 확인은 MyKIFRS(claude.ai 커넥터) |
 
 `install.sh`에 넣지 않고 claude.ai 커넥터로 쓰는 MCP (로그인이 브라우저에서 필요해서, 한 번 연결하면 클라우드·데스크톱·웹 모두에서 쓸 수 있다):
 

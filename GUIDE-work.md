@@ -177,7 +177,7 @@ finance:financial-statements로 [시산표 파일]을 재무제표로 만들어 
 finance:variance-analysis로 우리 {매출총이익률} 변화를 분석하고,
 MyDART에서 {동종사 2곳}의 최근 공시 수치와 비교해 줘. 출처와 기준일을 같이 적어.
 ```
-MyKIFRS(K-IFRS 기준서·질의회신), MyDART(공시·감사보고서), MyFSS(금감원 자료)는 claude.ai 커넥터로 이미 연결돼 있다.
+MyKIFRS(K-IFRS 기준서·질의회신), MyDART(공시·감사보고서), MyFSS(금감원 자료)는 claude.ai 커넥터로 이미 연결돼 있다. taxdoctor(세법)와 accountingwiki(회계기준 검색·감리지적사례)는 `install.sh`가 설치한다.
 
 **전문가 검토:** 재무·세무·감사 결과는 초안이다. 보고·제출 전에 담당자 검토를 받는다.
 
