@@ -70,7 +70,9 @@ Claude Code 개인 설정 모음. 스킬·에이전트·플러그인·MCP를 `in
 | claude-code-setup | claude-plugins-official | 코드베이스를 분석해 훅·스킬·MCP·서브에이전트 추천 |
 | ui-ux-pro-max | nextlevelbuilder/ui-ux-pro-max-skill | 스타일·팔레트·폰트 조합·차트·스택별 가이드를 로컬 DB로 검색해 디자인 시스템 생성 (Python 3 필요). 배너·브랜드·슬라이드·shadcn/ui 스킬 포함 |
 | legal (marketing·sales는 전역에서 끔) | anthropics/knowledge-work-plugins | 법무(계약 검토·NDA·컴플라이언스 등 9) 스킬. marketing(8)·sales(38)는 매 턴 토큰을 먹어 전역에서 끄고, 쓰는 프로젝트의 `.claude/settings.json` `enabledPlugins`에 `"sales@knowledge-work-plugins": true`처럼 넣어 그 프로젝트에서만 켠다(새 세션부터 적용). 함께 등록되는 원격 MCP(HubSpot·Salesforce·DocuSign 등)는 각각 로그인해야 쓰이고, 클라우드에서는 '인증 필요'로만 보인다 |
-| finance | anthropics/knowledge-work-plugins | 회계(분개·월말 결산·대사·재무제표·차이 분석·SOX 테스트 등 9) 스킬. 원래 US GAAP·SOX 기준이라 `korea/finance.local.md`(한국 기준 플레이북)로 덧씌워 쓴다. 함께 등록되는 BigQuery MCP는 클라우드에서 연결 실패로 보인다(쓰지 않으면 무시) |
+| accounting | hany202507/finance-ai-skills | 한국 회계 실무 9: 현금흐름표·리스(K-IFRS 1116)·월 결산(더존 업로드)·자금일보·매입매출장 검토·증권거래전표·회계기준 검토 등. 매 세션 약 4천 토큰 |
+| tax | hany202507/finance-ai-skills | 한국 세무 실무 10: 부가세 신고서 검토·급여대장과 원천세 전자신고 파일·양도소득세·법인세 검토와 세액감면·세법 자문. 매 세션 약 5천 토큰. 결과는 초안이라 신고 전 사람이 확인한다 |
+| finance (끔) | anthropics/knowledge-work-plugins | 미국 기준(US GAAP·SOX)이라 끄고 accounting·tax로 대신한다. `korea/finance.local.md`는 회계·세무 작업의 기준으로 계속 쓴다 |
 
 ## MCP
 
@@ -112,7 +114,7 @@ Claude Code 개인 설정 모음. 스킬·에이전트·플러그인·MCP를 `in
 
 ## 한국 기준 플레이북 (`korea/`)
 
-legal·finance 플러그인은 원래 미국 기준(미국 주법, US GAAP·SOX)이다. `install.sh`가 `korea/legal.local.md`·`korea/finance.local.md`를 `~/.claude/`에 넣고, 전역 규칙(CLAUDE.md)이 이 파일을 기본 플레이북으로 읽게 한다. 프로젝트 `.claude/`에 같은 이름의 파일이 있으면 그쪽이 우선이다.
+legal 플러그인은 원래 미국 기준(미국 주법)이고, 회계·세무 작업은 K-IFRS·일반기업회계기준을 기본으로 한다. `install.sh`가 `korea/legal.local.md`·`korea/finance.local.md`를 `~/.claude/`에 넣고, 전역 규칙(CLAUDE.md)이 이 파일을 기본 플레이북으로 읽게 한다. 프로젝트 `.claude/`에 같은 이름의 파일이 있으면 그쪽이 우선이다.
 
 ## 추가·삭제할 때
 
