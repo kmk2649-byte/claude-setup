@@ -35,6 +35,7 @@ Claude Code 개인 설정 모음. 스킬·에이전트·플러그인·MCP를 `in
 | hallmark | 구조까지 다양하게 만드는 anti-AI-slop 디자인. 테마 21종, `audit`·`redesign`·`study`(URL·스크린샷에서 디자인 DNA 추출) (Nutlope/hallmark) |
 | design-flow | 디자인 요청의 기본 진입점. 스킬 이름을 안 불러도 "디자인 검토해 줘·세련되게·AI 티 안 나게"면 이걸 탄다. ①방향(새 화면 impeccable, 기존 화면 unslop) ②재료(ui-ux-pro-max 팔레트·폰트 검색) ③디테일(emil-design-eng) ④다른 눈 비판(hallmark audit, 방향 요약 없이) ⑤최종 점검(web-design-guidelines + impeccable 최종 검토). 작은 수정은 ①⑤만, "전체 검토"면 전부. ③~⑤는 하위 에이전트라 무거운 설명서가 메인에 안 쌓인다 (자체 작성) |
 | scope | 글을 사람이 쓴 것처럼 쓴다. StoryScope 연구(AI 소설 6만여 편 분석)를 바탕으로 이야기 구성(교훈 정리하는 결말, 한 줄 전개, 깨달음 마무리)부터 고치고 그다음 AI 말버릇을 지운다. 이미 쓴 글은 AI 티 나는 곳 5개 이내 + 고친 글 전체. `/scope 요청`. 소설·에세이·블로그·SNS·자기소개서·편지에 자동으로 켜지고, 업무 문서(법무·재무 메모·보고서·명세)는 `/scope`로 부를 때만(로컬 수정: 원본 설명에서 "레포트"를 빼고 이 줄을 넣음). 한국어·짧은 글엔 연구가 검증되지 않았다고 스킬이 스스로 밝힘 (릴스몬 배포 zip, 라이선스 표기 없음) |
+| session-wrap | 작업을 마칠 때 `세션 정리해 줘`(또는 `/session-wrap`). 바꾼 것·정한 것과 이유·다음 할 일을 정해진 양식으로 레포 `NOTES.md` 맨 위에 쌓고, 함께 고쳐야 할 문서(명세·README 표·install.sh)가 빠졌는지 점검하고, 다음 세션에 붙여 넣을 프롬프트를 준다. 전역 규칙 「세션」 항목이 큰 기능이 끝날 때 이걸 쓴다 (요즘IT 「AI 코딩 세션 10개를 동시에 관리하는 개발 워크플로우」의 종료 스킬 참고, 자체 작성) |
 | graphify | 코드·문서·이미지를 지식 그래프로 만들어 구조와 관계를 질문 (safishamsi/graphify) |
 | find-skills | "이런 걸 하는 스킬 있어?"라고 물으면 skills.sh에서 찾아 설치 횟수·출처를 확인하고 추천·설치 (vercel-labs/skills) |
 | mcp-builder | Python(FastMCP)·TypeScript로 MCP 서버 만들기 안내와 평가 스크립트 (anthropics/skills) |
